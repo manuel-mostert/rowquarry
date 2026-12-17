@@ -5,6 +5,8 @@ const source = element('source');
 const result = element('result');
 const format = element('format');
 const separator = element('separator');
+const restrict = element('restrict');
+const columns = element('columns');
 const feedback = element('feedback');
 const example = 'Product\tPlan\tSeats\nNorthwind\tMonthly\t3\nCedar, Inc.\tAnnual\t12\nStudio 08\tTrial\t2';
 
@@ -76,8 +78,29 @@ function resetLinkStatus() {
   element('manual').hidden = true;
 }
 
-function convert() {
+function selectColumns(rows, reset) {
+  const headers = rows[0];
+  if (headers.length > 256) throw new Error('To choose columns, paste a smaller range with at most 256 columns.');
+  if (reset) {
+    headers.forEach((name, index) => {
+      const label = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.autocomplete = 'off';
+      checkbox.value = String(index);
+      label.append(checkbox, (index + 1) + '. ' + (name.trim() || '(blank header)'));
+      columns.append(label);
+    });
+  }
+  const included = Array.from(columns.querySelectorAll('input:checked'), input => Number(input.value));
+  if (!included.length) throw new Error('Check at least one column to create a new export.');
+  return rows.map(row => included.map(index => row[index]));
+}
+
+function convert(reset = true) {
   resetLinkStatus();
+  if (reset) columns.replaceChildren();
+  element('choices').hidden = !restrict.checked;
   const delimiter = separator.value === 'tabs' ? '\t' : separator.value;
   source.placeholder = delimiter === '\t' ? 'Paste cells from Excel or Sheets…' : 'Product' + delimiter + 'Quantity\nNotebook' + delimiter + '3';
   output = '';
@@ -90,9 +113,11 @@ function convert() {
   element('stats').textContent = source.value ? 'Check input' : 'Waiting for cells';
   if (source.value) {
     try {
-      const rows = parseCells(source.value, delimiter);
+      const parsed = parseCells(source.value, delimiter);
+      const rows = restrict.checked ? selectColumns(parsed, reset) : parsed;
       output = asCsv ? csv(rows) : markdown(rows);
-      element('stats').textContent = rows.length + (rows.length === 1 ? ' row' : ' rows') + ' × ' + rows[0].length + ' columns';
+      const count = rows[0].length;
+      element('stats').textContent = rows.length + (rows.length === 1 ? ' row' : ' rows') + ' × ' + count + (count === 1 ? ' column' : ' columns');
     } catch (error) {
       feedback.textContent = error.message;
     }
@@ -102,9 +127,11 @@ function convert() {
   element('copy').disabled = copying || !output;
 }
 
-source.addEventListener('input', convert);
-separator.addEventListener('change', convert);
-format.addEventListener('change', convert);
+source.addEventListener('input', () => convert());
+separator.addEventListener('change', () => convert());
+restrict.addEventListener('change', () => convert());
+columns.addEventListener('change', () => convert(false));
+format.addEventListener('change', () => convert(false));
 element('sample').onclick = () => {
   source.value = separator.value === 'tabs' ? example : csv(parseCells(example, '\t'), separator.value);
   convert();
@@ -132,7 +159,7 @@ element('copy').onclick = async () => {
   const snapshot = output;
   try {
     await navigator.clipboard.writeText(snapshot);
-    if (snapshot === output) feedback.textContent = 'Copied. Review before sharing.';
+    feedback.textContent = snapshot === output ? 'Copied. Review before sharing.' : 'Your clipboard contains the earlier result. Copy again before sharing.';
   } catch {
     if (snapshot !== output) return;
     result.focus();
@@ -170,5 +197,5 @@ element('share').onclick = async () => {
     setCopying(false);
   }
 };
-window.addEventListener('pageshow', convert);
+window.addEventListener('pageshow', () => convert());
 convert();

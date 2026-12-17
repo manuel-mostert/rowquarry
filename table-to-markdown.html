@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
   <title>CSV and Excel to Markdown table — free, no upload | RowQuarry</title>
-  <meta name="description" content="Paste comma or semicolon CSV, TSV or Excel cells to make a GitHub Markdown table. Convert semicolon CSV to comma CSV locally. No signup or upload.">
+  <meta name="description" content="Choose which columns to keep in CSV or Excel data. Export a GitHub Markdown table or CSV in your browser. Supports tabs, commas and semicolons. No upload.">
   <link rel="canonical" href="https://manuel-mostert.github.io/rowquarry/table-to-markdown.html">
   <meta property="og:title" content="From spreadsheet to Markdown in one paste">
   <meta property="og:description" content="Turn CSV, Excel or Google Sheets cells into a GitHub table in your browser. No upload. No account.">
@@ -36,6 +36,11 @@
     article { border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 6px 15px #0e274309 }
     .row { min-height:40px }
     .row > label { font-weight:700; letter-spacing:-.03em }
+    .selection { margin-top:12px; font-size:14px }
+    .selection label { display:flex; gap:8px; align-items:center; padding:5px 0; cursor:pointer; overflow-wrap:anywhere }
+    .selection input { width:17px; height:17px; flex:none; margin:0; accent-color:var(--link) }
+    #columns { max-height:190px; overflow:auto; padding-inline:4px }
+    #columns label { white-space:pre-wrap; unicode-bidi:plaintext }
     textarea { display:block; width:100%; min-height:206px; margin:14px 0; padding:14px; color:var(--ink); background:var(--base); border-radius:10px; border:1px solid var(--line); resize:vertical; font:14px/1.7 ui-monospace,monospace; tab-size:12; white-space:pre }
     textarea::placeholder { color:var(--soft) }
     button,select { cursor:pointer; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:var(--paper); font-family:inherit; font-size:14px }
@@ -58,7 +63,7 @@
       nav a { font-size:13px }
     }
   </style>
-  <script defer src="converter.js"></script>
+  <script defer src="converter.js?v=columns1"></script>
 </head>
 <body>
   <header>
@@ -70,7 +75,7 @@
   <main>
     <p class="tag">FREE TOOL &nbsp; / &nbsp; NO UPLOAD</p>
     <h1>Excel or CSV to <span>Markdown</span></h1>
-    <p>Paste cells from Excel or Google Sheets, or choose a CSV separator. The first row becomes your GitHub table header. You can also download a comma-separated CSV.</p>
+    <p>Paste cells or CSV with a header row. All columns are included by default. Choose specific columns before copying Markdown or downloading a CSV.</p>
     <noscript>Enable JavaScript to convert cells in your browser.</noscript>
     <div class="editor">
       <article>
@@ -84,6 +89,13 @@
         </div>
         <textarea id="source" placeholder="Paste tab-separated rows here…" aria-describedby="hint" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
         <div class="row"><span id="stats" role="status">Waiting for cells</span><button id="sample">Try example</button><button id="clear">Clear</button></div>
+        <div class="selection">
+          <label><input id="restrict" type="checkbox" autocomplete="off" aria-controls="choices">Choose columns to include</label>
+          <div id="choices" hidden>
+            <p class="tip">Only checked columns go into new exports. Editing the input resets your choices. Clear old clipboard copies separately.</p>
+            <div id="columns" role="group" aria-label="Columns to include"></div>
+          </div>
+        </div>
       </article>
       <article>
         <div class="row">
@@ -99,10 +111,14 @@
     <p class="tip" id="hint">Paste at least two columns, up to 500,000 characters and 50,000 cells. Check the column count before sharing. Conversion stays in this tab.</p>
     <aside>
       <h2>Copying from a dashboard and missing rows?</h2>
-      <p>ScrollGrid captures visible web table rows in desktop Chrome. For quoted or multiline cells, paste the exported CSV text here with CSV (comma) selected. Check row counts against the source.</p>
-      <p><strong>Version 1.0 can include hidden text and passwords.</strong> Avoid sensitive tables and check exports before sharing.</p>
-      <a href="https://chromewebstore.google.com/detail/scrollgrid-exporter/fkahnmmcpfobmdkemcijnpmlfggbofek" rel="noreferrer">Add ScrollGrid to Chrome free →</a> &nbsp; <a href="./#scrollgrid">Try a 16-row capture →</a>
+      <p>Some dashboards load a few rows at a time. Try our sample to see how this affects exports. This converter only uses text you paste.</p>
+      <p><strong>ScrollGrid 1.0.0 can include hidden text and passwords.</strong> Disable it until you have version 1.1.2 or newer.</p>
+      <a href="./#version">Check your version →</a> &nbsp; <a href="./#scrollgrid">Try a 16-row capture →</a>
     </aside>
+    <details>
+      <summary>How do I leave out a private column?</summary>
+      <p>Enable Choose columns to include. Start with Try example and check Product and Seats. Plan disappears from the result. Inspect the remaining cells before copying. The input still contains every column until you clear it.</p>
+    </details>
     <details>
       <summary>How do I convert a semicolon CSV to comma CSV?</summary>
       <p>Select CSV (semicolon) on the left and paste the CSV text, including its header. Choose CSV on the right. A decimal like 12,50 stays in one quoted field. If you copied cells directly from a spreadsheet, use Excel / Sheets instead.</p>

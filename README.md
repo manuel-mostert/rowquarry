@@ -20,6 +20,10 @@ Try **Try example** instead of using real data. The example produces:
 | Cedar, Inc. | Annual | 12 |
 | Studio 08 | Trial | 2 |
 
+## Keep selected columns in CSV or Markdown
+
+Enable **Choose columns to include**. Check **Product** and **Seats** in the sample. The result leaves out **Plan**. Review the result and copy it again after changing the selection. Earlier copies and downloads remain unchanged. Editing the input resets the checkboxes. Selection supports up to 256 columns.
+
 ## Convert semicolon CSV to comma CSV
 
 Select **CSV (semicolon)** as input, paste the text below and choose **CSV** as output. The comma in the price stays inside one quoted field.
@@ -35,9 +39,9 @@ For comma-separated source text, select **CSV (comma)**. For spreadsheet cells o
 
 Some dashboards reuse the same few rows as you scroll. A clipboard converter can only work with what was copied. The [ScrollGrid sample](https://manuel-mostert.github.io/rowquarry/#scrollgrid) demonstrates capturing 16 rows from a four-row view.
 
-[Install ScrollGrid Exporter from the Chrome Web Store](https://chromewebstore.google.com/detail/scrollgrid-exporter/fkahnmmcpfobmdkemcijnpmlfggbofek) to export visible rows for free. Auto-scroll and multi-page capture require an existing Pro key. New sales are paused.
+**ScrollGrid 1.0.0 can include hidden text and passwords in local exports.** [Check your installed version](https://manuel-mostert.github.io/rowquarry/#version) and disable older versions until Chrome updates to 1.1.2 or newer. Review existing files before sharing. The converter works independently of the extension.
 
-**Version 1.0 can include hidden text and password fields in local exports.** Avoid sensitive tables. Review files before sharing.
+Check the [Chrome Web Store listing](https://chromewebstore.google.com/detail/scrollgrid-exporter/fkahnmmcpfobmdkemcijnpmlfggbofek) for version availability. Auto-scroll and multi-page capture require an existing Pro key. New sales are paused.
 
 [Request a format or get export help](https://manuel-mostert.github.io/rowquarry/#access). Describe the table type without sharing actual data, links or keys.
 
