@@ -4,10 +4,11 @@ const element = id => document.getElementById(id);
 const source = element('source');
 const result = element('result');
 const format = element('format');
+const separator = element('separator');
 const feedback = element('feedback');
 const example = 'Product\tPlan\tSeats\nNorthwind\tMonthly\t3\nCedar, Inc.\tAnnual\t12\nStudio 08\tTrial\t2';
 
-function parseCells(text) {
+function parseCells(text, delimiter) {
   if (text.length > 500000) throw new Error('Paste a smaller selection (500,000 characters maximum).');
   const rows = [];
   let row = [];
@@ -15,7 +16,7 @@ function parseCells(text) {
   let quoted = false;
   let closed = false;
   let count = 0;
-  const normalized = text.replace(/\r\n?/g, '\n').replace(/\n$/, '');
+  const normalized = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').replace(/\n$/, '');
   for (let index = 0; index <= normalized.length; index++) {
     const character = normalized[index];
     if (quoted) {
@@ -28,14 +29,14 @@ function parseCells(text) {
         quoted = false;
         closed = true;
       }
-    } else if (character === '\t' || character === '\n' || character === undefined) {
+    } else if (character === delimiter || character === '\n' || character === undefined) {
       if (++count > 50000) throw new Error('Paste a smaller selection (50,000 cells maximum).');
       row.push(cell);
       cell = '';
       closed = false;
-      if (character !== '\t') {
+      if (character !== delimiter) {
         if (rows.length && row.length !== rows[0].length) {
-          throw new Error('Row ' + (rows.length + 1) + ' has a different number of columns. Copy a rectangular range.');
+          throw new Error('Row ' + (rows.length + 1) + ' has a different number of columns. Check the input separator and copy a rectangular range.');
         }
         rows.push(row);
         row = [];
@@ -45,7 +46,7 @@ function parseCells(text) {
     } else if (!cell && character === '"') quoted = true;
     else cell += character;
   }
-  if (rows[0].length < 2) throw new Error('Copy at least two columns separated by tabs, not commas or spaces.');
+  if (rows[0].length < 2) throw new Error('Choose the matching input separator and paste at least two columns.');
   return rows;
 }
 
@@ -57,15 +58,15 @@ function markdown(rows) {
   return lines.join('\n');
 }
 
-function csv(rows) {
+function csv(rows, delimiter = ',') {
   function field(value) {
     const trimmed = value.trimStart();
-    if (/^[=+\-@＝＋－＠]/.test(trimmed) && !/^[+-]\d+(?:\.\d+)?$/.test(trimmed)) {
+    if (/^[=+\-@＝＋－＠]/.test(trimmed) && !/^[+-]\d+(?:[.,]\d+)?$/.test(trimmed)) {
       throw new Error('CSV blocked: a cell starts like a formula. Remove it or choose Markdown.');
     }
     return '"' + value.replaceAll('"', '""') + '"';
   }
-  return rows.map(row => row.map(field).join(',')).join('\r\n');
+  return rows.map(row => row.map(field).join(delimiter)).join('\r\n');
 }
 
 let output = '';
@@ -77,6 +78,8 @@ function resetLinkStatus() {
 
 function convert() {
   resetLinkStatus();
+  const delimiter = separator.value === 'tabs' ? '\t' : separator.value;
+  source.placeholder = delimiter === '\t' ? 'Paste cells from Excel or Sheets…' : 'Product' + delimiter + 'Quantity\nNotebook' + delimiter + '3';
   output = '';
   feedback.textContent = '';
   const asCsv = format.value === 'csv';
@@ -87,7 +90,7 @@ function convert() {
   element('stats').textContent = source.value ? 'Check input' : 'Waiting for cells';
   if (source.value) {
     try {
-      const rows = parseCells(source.value);
+      const rows = parseCells(source.value, delimiter);
       output = asCsv ? csv(rows) : markdown(rows);
       element('stats').textContent = rows.length + (rows.length === 1 ? ' row' : ' rows') + ' × ' + rows[0].length + ' columns';
     } catch (error) {
@@ -100,9 +103,10 @@ function convert() {
 }
 
 source.addEventListener('input', convert);
+separator.addEventListener('change', convert);
 format.addEventListener('change', convert);
 element('sample').onclick = () => {
-  source.value = example;
+  source.value = separator.value === 'tabs' ? example : csv(parseCells(example, '\t'), separator.value);
   convert();
 };
 element('clear').onclick = () => {

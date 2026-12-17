@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-  <title>Excel to Markdown table or CSV — free, no upload | RowQuarry</title>
-  <meta name="description" content="Copy cells from Excel or Google Sheets and paste to make a GitHub Markdown table or a CSV file. Free browser tool, no signup or file upload.">
+  <title>CSV and Excel to Markdown table — free, no upload | RowQuarry</title>
+  <meta name="description" content="Paste comma or semicolon CSV, TSV or Excel cells to make a GitHub Markdown table. Convert semicolon CSV to comma CSV locally. No signup or upload.">
   <link rel="canonical" href="https://manuel-mostert.github.io/rowquarry/table-to-markdown.html">
   <meta property="og:title" content="From spreadsheet to Markdown in one paste">
-  <meta property="og:description" content="Turn Excel or Google Sheets cells into a GitHub table or CSV. No upload. No account.">
+  <meta property="og:description" content="Turn CSV, Excel or Google Sheets cells into a GitHub table in your browser. No upload. No account.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://manuel-mostert.github.io/rowquarry/table-to-markdown.html">
   <meta property="og:image" content="https://manuel-mostert.github.io/rowquarry/converter.png">
@@ -69,14 +69,21 @@
   </header>
   <main>
     <p class="tag">FREE TOOL &nbsp; / &nbsp; NO UPLOAD</p>
-    <h1>Excel to <span>Markdown</span> or CSV</h1>
-    <p>Copy a range from Excel or Google Sheets, including the header. Paste it below to get a GitHub table or CSV file.</p>
+    <h1>Excel or CSV to <span>Markdown</span></h1>
+    <p>Paste cells from Excel or Google Sheets, or choose a CSV separator. The first row becomes your GitHub table header. You can also download a comma-separated CSV.</p>
     <noscript>Enable JavaScript to convert cells in your browser.</noscript>
     <div class="editor">
       <article>
-        <div class="row"><label for="source">1. Paste cells</label><button id="sample">Try example</button></div>
+        <div class="row">
+          <label for="source">1. Paste cells</label>
+          <select id="separator" aria-label="Input separator">
+            <option value="tabs">Excel / Sheets (tabs)</option>
+            <option value=",">CSV (comma)</option>
+            <option value=";">CSV (semicolon)</option>
+          </select>
+        </div>
         <textarea id="source" placeholder="Paste tab-separated rows here…" aria-describedby="hint" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
-        <div class="row"><span id="stats" role="status">Waiting for cells</span><button id="clear">Clear</button></div>
+        <div class="row"><span id="stats" role="status">Waiting for cells</span><button id="sample">Try example</button><button id="clear">Clear</button></div>
       </article>
       <article>
         <div class="row">
@@ -89,19 +96,24 @@
     </div>
     <p id="feedback" role="status"></p>
     <p id="csv-warning" hidden>Only open CSV from sources you trust. Spreadsheet apps can interpret text as formulas. Import IDs as text to keep leading zeros.</p>
-    <p class="tip" id="hint">Tab-separated text only, up to 500,000 characters and 50,000 cells. Conversion stays in this tab. Review before sharing.</p>
+    <p class="tip" id="hint">Paste at least two columns, up to 500,000 characters and 50,000 cells. Check the column count before sharing. Conversion stays in this tab.</p>
     <aside>
       <h2>Copying from a dashboard and missing rows?</h2>
-      <p>The free ScrollGrid extension exports visible web table rows in desktop Chrome. Optional Pro tools scroll through supported grids and warn about gaps. The converter above works without the extension.</p>
+      <p>ScrollGrid captures visible web table rows in desktop Chrome. For quoted or multiline cells, paste the exported CSV text here with CSV (comma) selected. Check row counts against the source.</p>
+      <p><strong>Version 1.0 can include hidden text and passwords.</strong> Avoid sensitive tables and check exports before sharing.</p>
       <a href="https://chromewebstore.google.com/detail/scrollgrid-exporter/fkahnmmcpfobmdkemcijnpmlfggbofek" rel="noreferrer">Add ScrollGrid to Chrome free →</a> &nbsp; <a href="./#scrollgrid">Try a 16-row capture →</a>
     </aside>
+    <details>
+      <summary>How do I convert a semicolon CSV to comma CSV?</summary>
+      <p>Select CSV (semicolon) on the left and paste the CSV text, including its header. Choose CSV on the right. A decimal like 12,50 stays in one quoted field. If you copied cells directly from a spreadsheet, use Excel / Sheets instead.</p>
+    </details>
     <details>
       <summary>How do I paste a spreadsheet into a GitHub issue?</summary>
       <p>Select cells, copy, paste above and choose GitHub Markdown. Copy the result into the issue with a blank line before it. Check GitHub’s preview, including any mentions, before posting. The first row becomes the header. The converter reads the plain text on your clipboard, not the spreadsheet’s formatting.</p>
     </details>
     <details>
       <summary>What happens to commas, quotes and line breaks?</summary>
-      <p>Input follows quoted TSV conventions: wrap cells containing line breaks or tabs in double quotes, doubling quotes inside. CSV quotes every field. Markdown escapes special characters and represents line breaks with &lt;br&gt;. Import CSV columns as text to preserve leading zeros. CSV export blocks common formula prefixes; only open data you trust.</p>
+      <p>Wrap cells containing line breaks or the chosen separator in double quotes. Double any quotes inside. CSV output quotes every field. Markdown escapes special characters and represents line breaks with &lt;br&gt;. Import CSV columns as text to preserve leading zeros. CSV export blocks common formula prefixes. Only open data you trust.</p>
     </details>
     <details>
       <summary>Does this upload my spreadsheet?</summary>
@@ -109,6 +121,7 @@
     </details>
   </main>
   <footer>
+    <a href="./#access">Request a format or get help</a>
     <a href="privacy.html">Privacy notice</a>
     <button id="share">Copy tool link</button>
     <span id="shared" role="status"></span>
