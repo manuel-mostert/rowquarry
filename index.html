@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try ScrollGrid Exporter by RowQuarry. Export web tables locally in Chrome, including rows that load as you scroll through supported grids.">
-  <title>RowQuarry — Export beyond the visible rows with ScrollGrid</title>
+  <meta name="description" content="Try ScrollGrid’s scrolling table demo or convert your own spreadsheet to CSV or Markdown for free. No account or table uploads.">
+  <title>Export web tables to CSV and Excel | ScrollGrid by RowQuarry</title>
+  <link rel="canonical" href="https://manuel-mostert.github.io/rowquarry/">
+  <meta property="og:title" content="ScrollGrid — Export beyond the visible rows">
+  <meta property="og:description" content="See why scrolling grids lose rows when you copy. Try the interactive demo or convert a table for free.">
+  <meta property="og:image" content="https://manuel-mostert.github.io/rowquarry/scrollgrid.png">
+  <meta property="og:url" content="https://manuel-mostert.github.io/rowquarry/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <noscript><style>#run, .demo .controls, .demo .export, .demo table, .demo .status { display: none }</style></noscript>
   <style>
     :root {
@@ -74,7 +81,10 @@
       white-space: nowrap;
     }
     .primary { color: white; background: #155bdd; box-shadow: inset 0 1px 0 #ffffff38, 0 3px 6px #0f489724 }
-    .primary:enabled:hover { background: #094bc7 }
+    .primary:hover { color: white; background: #094bc7 }
+    .intro .notice-link, .card .notice-link { display: inline-block; overflow-wrap: anywhere }
+    #access { scroll-margin-top: 20px; margin-top: 24px }
+    #access a { display: inline; overflow-wrap: anywhere }
     .outline, select { background: var(--card); border: 1px solid var(--line); box-shadow: 0 2px 3px #10203306 }
     .outline:hover, select:hover { border-color: var(--blue) }
     .eye { color: var(--blue); font: 700 12px/1.4 var(--mono); letter-spacing: .095em; text-transform: uppercase }
@@ -301,14 +311,15 @@
     <section class="hero" id="scrollgrid" aria-labelledby="headline">
       <div class="wrap">
         <div class="intro">
-          <div class="eye">ScrollGrid Exporter <span>/ Chrome</span></div>
+          <div class="eye">ScrollGrid <span>/ Chrome preview</span></div>
           <h1 id="headline">Export beyond<br><em>the visible rows.</em></h1>
-          <p>Save visible rows from web tables as CSV for free in Chrome. ScrollGrid Pro captures rows as they load, joins pages, and flags gaps before export.</p>
+          <p>Only four rows visible? Try capturing all 16 in the sample. ScrollGrid Pro scrolls through supported web tables, joins pages and flags gaps before export.</p>
           <div class="actions row">
             <button type="button" class="btn primary" id="run" aria-controls="demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Try auto-scroll</span></button>
-            <a class="btn" href="#pricing">See pricing<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="btn" href="#access">Ask about access<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <div class="row local"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Table data stays in your browser.</div>
+          <a class="notice-link" href="table-to-markdown.html">Have your own rows? Convert to Markdown or CSV for free →</a>
         </div>
         <div class="stage">
           <section class="demo" id="demo" aria-labelledby="inventory">
@@ -358,9 +369,9 @@
         <li><span class="step">02</span><span class="wire"></span><h3>Capture the rows</h3><p>Choose <strong>Capture visible</strong> for the current view, or use Pro’s <strong>Auto-scroll grid</strong> or <strong>Multi-page stitch</strong>.</p></li>
         <li><span class="step">03</span><h3>Check and export</h3><p>Review the preview and any warnings, then choose a file format or copy the rows as TSV.</p></li>
       </ol>
-      <p class="note">The interactive sample above runs locally in your page without installing anything. ScrollGrid installs from the Chrome Web Store with unlimited Free visible-table exports and optional Pro upgrades handled through Polar.</p>
+      <p class="note">The demo works without installing anything. The Chrome extension is in preview. <a class="notice-link" href="#access">Check availability before buying →</a></p>
       <details>
-        <summary>How do I activate Pro after installing?</summary>
+        <summary>Already have access? How to activate Pro</summary>
         <p>Install ScrollGrid in Chrome, click the toolbar icon, and open <strong>Unlock Pro</strong>. Choose €4/month or €29 lifetime on Polar’s separate checkout page, then paste your license key back into the extension and click <strong>Activate</strong>.</p>
       </details>
       <details>
@@ -370,8 +381,9 @@
     </section>
     <section class="section" id="pricing" aria-labelledby="plans">
       <div class="wrap">
-        <div class="eye">ScrollGrid pricing</div>
+        <div class="eye">ScrollGrid preview pricing</div>
         <h2 id="plans">Choose how far to capture</h2>
+        <p>Chrome extension access is not publicly available here. Try the free web tool now or <a class="notice-link" href="#access">ask about access →</a></p>
         <div class="cards">
           <article class="card">
             <h3>Free</h3>
@@ -385,6 +397,12 @@
             <p>Both plans include 3 browser activations per key.</p>
             <ul><li>Auto-scroll grids and join multiple pages</li><li>Reorder columns, trim text, and remove duplicates</li><li>All Free formats plus typed XLSX, JSON, and SQL</li></ul>
           </article>
+        </div>
+        <div id="access" class="card">
+          <h3>Need to export a scrolling table?</h3>
+          <p>ScrollGrid is in preview. Ask about availability and tell us what kind of table you use. Please don’t send customer data, files or license keys.</p>
+          <a class="notice-link" href="mailto:manuelmostert@outlook.com?subject=ScrollGrid%20access&amp;body=I%27d%20like%20to%20try%20ScrollGrid.%20The%20table%20I%20need%20to%20export%20is%3A%20">Email about ScrollGrid access →</a>
+          <p class="note">Opens your mail app. No signup or charge. You can also write to manuelmostert@outlook.com.</p>
         </div>
         <p class="note">Already have a key? Open <strong>Unlock Pro</strong> in ScrollGrid, paste your Polar license key, and select <strong>Activate</strong>.</p>
       </div>

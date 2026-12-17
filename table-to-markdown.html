@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Excel to Markdown table or CSV — free, no upload | RowQuarry</title>
+  <meta name="description" content="Copy cells from Excel or Google Sheets and paste to make a GitHub Markdown table or a CSV file. Free browser tool, no signup or file upload.">
+  <link rel="canonical" href="https://manuel-mostert.github.io/rowquarry/table-to-markdown.html">
+  <meta property="og:title" content="From spreadsheet to Markdown in one paste">
+  <meta property="og:description" content="Turn Excel or Google Sheets cells into a GitHub table or CSV. No upload. No account.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://manuel-mostert.github.io/rowquarry/table-to-markdown.html">
+  <meta property="og:image" content="https://manuel-mostert.github.io/rowquarry/converter.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme: light; --paper:#fff; --base:#f4f8fc; --ink:#102033; --soft:#475d73; --line:#d3dfea; --link:#1254cd; --accent:#006e65 }
+    @media(prefers-color-scheme:dark) {
+      :root { color-scheme:dark; --paper:#131f30; --base:#0c1522; --ink:#eff5ff; --soft:#b6c8d9; --line:#344962; --link:#8dbaff; --accent:#5de0cb }
+    }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:var(--base); font:16px/1.55 system-ui,sans-serif }
+    header, article { background:var(--paper); border-bottom:1px solid var(--line) }
+    main, nav, footer { width:min(92%,1090px); margin:auto }
+    nav, .row, footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px }
+    nav { padding:18px 0 }
+    .brand { display:flex; align-items:center; gap:9px; font-size:22px; color:var(--ink); letter-spacing:-.05em }
+    a,button { text-decoration:none; font-weight:650; color:var(--link); font-size:15px }
+    a:hover,button:hover { text-decoration:underline }
+    :focus-visible { outline:3px solid var(--link); outline-offset:3px }
+    h1 { margin:10px 0; font-size:clamp(34px,5.2vw,60px); line-height:1.04; letter-spacing:-.065em }
+    h1 span { color:var(--link) }
+    p { margin:6px 0; color:var(--soft) }
+    .tag { margin:clamp(28px,5vw,60px) 0 0; font:700 13px ui-monospace,monospace; color:var(--accent); letter-spacing:.08em }
+    .editor { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:28px 0 12px }
+    article { border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 6px 15px #0e274309 }
+    .row { min-height:40px }
+    .row > label { font-weight:700; letter-spacing:-.03em }
+    textarea { display:block; width:100%; min-height:206px; margin:14px 0; padding:14px; color:var(--ink); background:var(--base); border-radius:10px; border:1px solid var(--line); resize:vertical; font:14px/1.7 ui-monospace,monospace; tab-size:12; white-space:pre }
+    textarea::placeholder { color:var(--soft) }
+    button,select { cursor:pointer; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:var(--paper); font-family:inherit; font-size:14px }
+    button:disabled { opacity:.55; cursor:not-allowed; text-decoration:none }
+    .primary { background:#155bdd; color:#fff; padding-inline:18px; border-color:#155bdd }
+    .tip, #stats, #feedback, footer { font-size:14px; color:var(--soft) }
+    #feedback { color:var(--accent); font-weight:600; overflow-wrap:anywhere }
+    aside { margin:28px 0; padding:20px 24px; border-left:4px solid var(--accent); background:var(--paper); border-radius:0 14px 14px 0 }
+    h2 { font-size:21px; line-height:1.25; margin:0; letter-spacing:-.035em }
+    details { border-top:1px solid var(--line); padding:14px 0 }
+    summary { font-weight:650; cursor:pointer }
+    footer { border-top:1px solid var(--line); margin-top:14px; padding:20px 0 32px }
+    #shared { overflow-wrap:anywhere; min-width:0 }
+    #manual { width:100%; min-width:0; font:inherit; padding:8px }
+    @media(max-width:750px) {
+      .editor { grid-template-columns:minmax(0,1fr) }
+      article { padding:14px }
+      textarea { min-height:126px; font-size:16px }
+      .brand { font-size:19px }
+      nav a { font-size:13px }
+    }
+  </style>
+  <script defer src="converter.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="./"><svg width="29" height="32" viewBox="0 0 40 44" aria-hidden="true"><path fill="#008477" d="M2 25 20 15l18 10v7L20 42 2 32Z"/><path fill="#3989ff" stroke="var(--paper)" stroke-width="2" d="M2 15 20 5l18 10v7L20 32 2 22Z"/><path fill="#155bdd" stroke="var(--paper)" stroke-width="2" d="M2 12 20 2l18 10-18 10Z"/></svg>RowQuarry</a>
+      <a href="./#scrollgrid">ScrollGrid demo →</a>
+    </nav>
+  </header>
+  <main>
+    <p class="tag">FREE TOOL &nbsp; / &nbsp; NO UPLOAD</p>
+    <h1>Excel to <span>Markdown</span> or CSV</h1>
+    <p>Copy a range from Excel or Google Sheets, including the header. Paste it below to get a GitHub table or CSV file.</p>
+    <noscript>Enable JavaScript to convert cells in your browser.</noscript>
+    <div class="editor">
+      <article>
+        <div class="row"><label for="source">1. Paste cells</label><button id="sample">Try example</button></div>
+        <textarea id="source" placeholder="Paste tab-separated rows here…" aria-describedby="hint" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+        <div class="row"><span id="stats" role="status">Waiting for cells</span><button id="clear">Clear</button></div>
+      </article>
+      <article>
+        <div class="row">
+          <label for="result">2. Your table</label>
+          <select id="format" aria-label="Output format"><option value="md">GitHub Markdown</option><option value="csv">CSV</option></select>
+        </div>
+        <textarea id="result" aria-label="Converted table" placeholder="Converted text appears here…" readonly autocomplete="off" spellcheck="false" wrap="off"></textarea>
+        <div class="row"><button id="download" disabled>Download .md</button><button id="copy" class="primary" disabled>Copy Markdown</button></div>
+      </article>
+    </div>
+    <p id="feedback" role="status"></p>
+    <p id="csv-warning" hidden>Only open CSV from sources you trust. Spreadsheet apps can interpret text as formulas. Import IDs as text to keep leading zeros.</p>
+    <p class="tip" id="hint">Tab-separated text only, up to 500,000 characters and 50,000 cells. Conversion stays in this tab. Review before sharing.</p>
+    <aside>
+      <h2>Copying from a dashboard and missing rows?</h2>
+      <p>Some web tables only load what you can see. ScrollGrid Pro scrolls through supported grids in Chrome and warns about gaps. It’s in preview, separate from this free tool.</p>
+      <a href="./#scrollgrid">Try a 16-row capture →</a> &nbsp; <a href="./#access">Ask about access →</a>
+    </aside>
+    <details>
+      <summary>How do I paste a spreadsheet into a GitHub issue?</summary>
+      <p>Select cells, copy, paste above and choose GitHub Markdown. Copy the result into the issue with a blank line before it. Check GitHub’s preview, including any mentions, before posting. The first row becomes the header. The converter reads the plain text on your clipboard, not the spreadsheet’s formatting.</p>
+    </details>
+    <details>
+      <summary>What happens to commas, quotes and line breaks?</summary>
+      <p>Input follows quoted TSV conventions: wrap cells containing line breaks or tabs in double quotes, doubling quotes inside. CSV quotes every field. Markdown escapes special characters and represents line breaks with &lt;br&gt;. Import CSV columns as text to preserve leading zeros. CSV export blocks common formula prefixes; only open data you trust.</p>
+    </details>
+    <details>
+      <summary>Does this upload my spreadsheet?</summary>
+      <p>No. The converter works on pasted text in your browser. Clear removes the text from these boxes, not your clipboard or downloads. The share button copies the tool’s address without your rows.</p>
+    </details>
+  </main>
+  <footer>
+    <a href="privacy.html">Privacy notice</a>
+    <button id="share">Copy tool link</button>
+    <span id="shared" role="status"></span>
+    <input id="manual" hidden readonly aria-label="Tool link to copy manually">
+  </footer>
+</body>
+</html>
