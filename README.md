@@ -24,6 +24,8 @@ Choose **CSV** for a comma-separated UTF-8 file. Import identifiers as text to k
 
 ## Why did copying a web table miss rows?
 
-Some dashboards reuse the same few rows as you scroll. A clipboard converter can only work with what was copied. The [ScrollGrid sample](https://manuel-mostert.github.io/rowquarry/#scrollgrid) demonstrates capturing 16 rows from a four-row view. The Chrome extension is in preview. [Check availability](https://manuel-mostert.github.io/rowquarry/#access) without sharing files or credentials.
+Some dashboards reuse the same few rows as you scroll. A clipboard converter can only work with what was copied. The [ScrollGrid sample](https://manuel-mostert.github.io/rowquarry/#scrollgrid) demonstrates capturing 16 rows from a four-row view.
+
+[Install ScrollGrid Exporter from the Chrome Web Store](https://chromewebstore.google.com/detail/scrollgrid-exporter/fkahnmmcpfobmdkemcijnpmlfggbofek) to export visible rows for free. Auto-scroll and multi-page capture are optional [Pro features](https://manuel-mostert.github.io/rowquarry/#pricing).
 
 The converter is separate from ScrollGrid. This repository contains the static site, not the Chrome extension.
