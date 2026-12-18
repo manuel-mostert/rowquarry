@@ -89,6 +89,20 @@
 }</pre>
     <p>Each run returns structured JSON/CSV rows plus an <code>OUTPUT</code> summary with category fill rates and exact charged counts so you can audit every batch before importing into HubSpot, Salesforce, Pipedrive, or Attio.</p>
 
+    <h2>Ready-to-import n8n Workflow Template (Free JSON)</h2>
+    <div class="card">
+      <p>Skip manual wiring — import this 5-node n8n workflow (<em>Domains → RowQuarry Enrich via Apify HTTP API → Filter qualified rows → Flatten columns for Google Sheets / CRM</em>):</p>
+      <ol>
+        <li>Download <a href="n8n-domain-enrichment-workflow.json" download>n8n-domain-enrichment-workflow.json</a>.</li>
+        <li>In n8n, open <strong>Workflow menu → Import from File</strong>.</li>
+        <li>Set your free Apify API token (<code>APIFY_TOKEN</code> env var or directly in the HTTP Request header) and click <strong>Test workflow</strong>.</li>
+      </ol>
+      <div class="cta-row">
+        <a class="btn primary" href="n8n-domain-enrichment-workflow.json" download>Download n8n Workflow JSON</a>
+        <a class="btn outline" href="https://apify.com/rowquarry/b2b-domain-enricher/examples/b2b-saas-company-enrichment-contacts-tech-stack-pricing" rel="noopener">Try live 5-domain example on Apify</a>
+      </div>
+    </div>
+
     <div class="cta-row">
       <a class="btn primary" href="https://apify.com/rowquarry/b2b-domain-enricher" rel="noopener">Try on Apify Store</a>
       <a class="btn outline" href="table-to-markdown.html">Free offline CSV / Excel / Markdown converter</a>

@@ -1,0 +1,146 @@
+{
+  "name": "RowQuarry B2B Domain Enrichment (Skip 404 & Parked Domains)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "rq-trigger-1",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Replace this node with Google Sheets, Airtable, or HubSpot\nreturn [\n  {\n    json: {\n      domains: [\n        'stripe.com',\n        'linear.app',\n        'posthog.com',\n        'cal.com',\n        'supabase.com'\n      ]\n    }\n  }\n];"
+      },
+      "id": "rq-domains-2",
+      "name": "Domains to Enrich",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/rowquarry~b2b-domain-enricher/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN || 'YOUR_APIFY_API_TOKEN' }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $json.domains, maxPagesPerDomain: 5, includePersonalEmails: false, concurrency: 10 }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "rq-apify-3",
+      "name": "RowQuarry Enrich (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "rq-cond-charged",
+              "leftValue": "={{ $json.charged }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "rq-filter-4",
+      "name": "Keep Qualified Domains Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Flatten nested RowQuarry Enrich output into clean CRM / Google Sheets columns\nreturn $input.all().map(({ json }) => ({\n  json: {\n    domain: json.normalizedDomain || json.inputDomain || '',\n    companyName: json.organization?.name || '',\n    description: json.organization?.description || '',\n    roleEmails: (json.emails || []).map((e) => e.email).join(', '),\n    techStack: (json.technologies || []).map((t) => t.name).join(', '),\n    atsProviders: (json.hiring?.atsProviders || []).join(', '),\n    hiringSignal: json.hiring?.signal || 'none',\n    pricingUrl: json.keyUrls?.pricing || '',\n    docsUrl: json.keyUrls?.docs || '',\n    careersUrl: json.keyUrls?.careers || '',\n    securityUrl: json.keyUrls?.security || '',\n    charged: Boolean(json.charged)\n  }\n}));"
+      },
+      "id": "rq-flatten-5",
+      "name": "Flatten for Sheets / CRM",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 240]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Domains to Enrich",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Domains to Enrich": {
+      "main": [
+        [
+          {
+            "node": "RowQuarry Enrich (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RowQuarry Enrich (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep Qualified Domains Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Qualified Domains Only": {
+      "main": [
+        [
+          {
+            "node": "Flatten for Sheets / CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
