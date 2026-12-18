@@ -1,4 +1,8 @@
-# RowQuarry — CSV and Excel to Markdown
+# RowQuarry — Domain enrichment and table exports
+
+[**Explore 12 fictional domains →**](https://manuel-mostert.github.io/rowquarry/#sample-run) · [Open Enrich on Apify](https://apify.com/rowquarry/b2b-domain-enricher)
+
+![Enrich turns website domains into company data, including technology and recruiting platforms](enrich.png)
 
 [**Convert a table →**](https://manuel-mostert.github.io/rowquarry/table-to-markdown.html) · [ScrollGrid demo](https://manuel-mostert.github.io/rowquarry/) · [Privacy](https://manuel-mostert.github.io/rowquarry/privacy.html)
 
@@ -8,7 +12,9 @@ Turn copied spreadsheet cells into a GitHub table without uploading a workbook. 
 
 ## Explore two sample exports
 
-Both use fictional data. [View the previews and ask about your use case](https://manuel-mostert.github.io/rowquarry/#tools) without sharing real data. The previews do not accept orders.
+Both samples use fictional data. [Explore the examples and ask about your use case](https://manuel-mostert.github.io/rowquarry/#tools) without sharing real data.
+
+[RowQuarry Enrich on Apify](https://apify.com/rowquarry/b2b-domain-enricher) checks company websites for technology, hiring signals and contact details. Apify charges $0.005 per unique normalized hostname per run with at least two qualifying categories. Platform usage is included. The eight qualifying domains in the free sample would cost $0.04 in a live run. The Jira tool is in preview.
 
 - [Domain enrichment CSV](https://manuel-mostert.github.io/rowquarry/enrich-example.csv) shows selected fields from 12 local test sites with anonymized domains. Eight results contained at least two signal categories. A blank job count means no count was observed. It does not establish that the company has no openings.
 - [Jira issue history report](https://manuel-mostert.github.io/rowquarry/audit-example.html) shows three changes to DEMO-42. The evidence check ran against temporary local storage. This file cannot be verified against a separate Jira installation.

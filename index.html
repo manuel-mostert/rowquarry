@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="google-site-verification" content="vji1gmzWSTfOoNWx846fbb_Kt1tHCTlrooc1iQsi9DI" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Select columns from Excel or CSV and export a Markdown table or CSV in your browser. Try a ScrollGrid sample. No upload, account or extension required.">
-  <title>Choose columns and convert tables to CSV or Markdown | RowQuarry</title>
+  <meta name="description" content="Enrich company domains with technology, hiring and contact data on Apify. Explore sample results, export tables with ScrollGrid or convert CSV to Markdown for free.">
+  <title>RowQuarry — Domain enrichment and table exports</title>
   <link rel="canonical" href="https://manuel-mostert.github.io/rowquarry/">
-  <meta property="og:title" content="RowQuarry — Choose which table columns to share">
-  <meta property="og:description" content="See why scrolling grids lose rows when you copy. Try the interactive demo or convert a table for free.">
-  <meta property="og:image" content="https://manuel-mostert.github.io/rowquarry/scrollgrid.png">
+  <meta property="og:title" content="RowQuarry — Domain enrichment and table exports">
+  <meta property="og:description" content="Explore sample company data, see which domains qualify and check the price before running on Apify.">
+  <meta property="og:image" content="https://manuel-mostert.github.io/rowquarry/enrich.png">
   <meta property="og:url" content="https://manuel-mostert.github.io/rowquarry/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <noscript><style>#run, .demo .controls, .demo .export, .demo table, .demo .status { display: none }</style></noscript>
+  <noscript><style>.sheet {display:none} .research {display:block} #run, .demo .controls, .demo .export, .demo table, .demo .status { display: none }</style></noscript>
   <style>
     :root {
       color-scheme: light;
@@ -115,8 +115,6 @@
     }
     .hero .wrap { display: grid; grid-template-columns: 1fr 47%; gap: 4%; align-items: center; padding-block: clamp(70px, 7.6vw, 112px) }
     .intro .eye span { color: var(--mut); letter-spacing: .075em }
-    h1 { font-size: clamp(45px, 5.38vw, 70px); margin: 21px 0; letter-spacing: -.065em; line-height: 1.045; font-weight: 780 }
-    h1 em { font-style: normal; color: transparent; background: var(--accent); background-clip: text; -webkit-background-clip: text }
     .intro p { max-width: 46ch; font-size: clamp(16px, 1.38vw, 19px); line-height: 1.62 }
     .actions { margin: 30px 0 18px; flex-wrap: wrap; gap: 6px }
     .local { color: var(--mut); font-size: 13px; gap: 7px }
@@ -207,6 +205,7 @@
     #tools .sample { padding: 14px; margin: 20px 0; background: var(--bg); border: 1px solid var(--line); border-radius: 12px }
     #tools .sample strong { display: block; margin-bottom: 5px }
     #tools .sample p { font-size: 14px }
+    #enrich .sample + p { margin-bottom: 20px }
     #tools .sample-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: auto }
     #tools .sample-actions .notice-link { margin: 0 }
     #tools .btn { padding-inline: 14px; white-space: normal }
@@ -231,7 +230,6 @@
       header .wrap { flex-wrap: wrap; gap: 0; padding-top: 16px }
       nav.row { order: 1; width: 100%; justify-content: space-between; gap: 10px; padding-block: 16px }
       .hero .wrap { grid-template-columns: 1fr; gap: 32px; max-width: 570px; padding-block: 52px 72px }
-      h1 { font-size: clamp(36px, 10.6vw, 62px); margin-block: 16px }
       .actions { margin: 22px 0 14px }
       .actions .btn { padding-inline: 18px }
       .band .wrap { justify-content: center; gap: 16px 24px }
@@ -281,8 +279,103 @@
       .price { gap: 5px }
       .price strong { font-size: 28px }
     }
+    .lead { background: radial-gradient(ellipse at 74% 69%, #3dcce51a, transparent 46%), linear-gradient(115deg,var(--card),var(--bg) 62%,var(--soft)); border-bottom: 1px solid var(--line) }
+    .lead-grid { display:grid; grid-template-columns: 51% 49%; align-items:center; padding-block: clamp(42px,4vw,70px) }
+    .machine { width:107%; max-width:none; margin-left:-3%; color:#5285ba; font:650 19px system-ui,sans-serif }
+    .tags rect { fill:var(--card); stroke:var(--line) }
+    .tags text { fill:var(--fg) }
+    .tags g g { stroke:var(--blue); stroke-linecap:round; stroke-linejoin:round; stroke-width:1.9; fill:none }
+    .eyebrow { font:700 12px/1.5 var(--mono); letter-spacing:.12em; text-transform:uppercase; display:flex; align-items:center; gap:11px; color:var(--blue) }
+    .eyebrow span { width:8px; height:8px; background:var(--teal); box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 12%,transparent); border-radius:50%; margin-left:4px }
+    .pitch h1 { font-size:clamp(48px,5.25vw,72px); letter-spacing:-.071em; line-height:1.06; margin:22px 0; font-weight:740 }
+    .pitch h1 em { font:italic 1.07em/1.02 Georgia,'Liberation Serif',serif; color:var(--blue); letter-spacing:-.058em; white-space:nowrap }
+    .pitch p:not(.fine) { font-size:clamp(16px,1.42vw,19px); line-height:1.58; max-width:45ch }
+    .lead-actions { margin:30px 0 16px; flex-wrap:wrap }
+    .lead-actions .btn { min-height:52px; gap:15px }
+    .lead-actions span { font-size:20px; font-weight:500 }
+    .fine { font-size:13px; line-height:1.55 }
+    .fine strong { color:var(--fg); font-weight:600 }
+    .results { padding-block:clamp(44px,5vw,76px); scroll-margin-top:12px }
+    .sample-title { align-items:flex-end; margin-bottom:26px; flex-wrap:wrap; gap:16px }
+    .sample-title h2 { margin-top:10px; font-size:clamp(30px,3vw,42px); letter-spacing:-.055em }
+    .sample-title .btn { min-height:42px; padding:0 15px; font-size:14px }
+    .research { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(292px,1fr); gap:22px }
+    .receipt, .sheet { border-radius:18px; box-shadow:0 8px 32px #112c5408 }
+    .sheet { border:1px solid var(--line); background:var(--card); overflow:hidden; display:flex; flex-direction:column }
+    .filters { padding:15px; gap:5px }
+    .filters button { font-size:14px; padding:8px 12px; border-radius:8px; font-weight:600; color:var(--mut) }
+    .filters b { font:500 12px var(--mono); margin-left:4px }
+    .filters button:hover, .batch-foot button:enabled:hover { color:var(--blue) }
+    .filters [aria-pressed=true] { color:var(--blue); background:var(--soft) }
+    .sheet table { table-layout:fixed; flex:1 }
+    .sheet tr > * { width:auto; padding:10px 12px; text-align:left; font:500 13px/1.5 system-ui,sans-serif; overflow-wrap:anywhere; color:var(--fg) }
+    .sheet tr > :first-child { width:31%; padding-left:22px }
+    .sheet tr > :nth-child(2) { width:30% }
+    .sheet tr > :last-child { width:19%; text-align:right; padding-right:22px }
+    .sheet tr th, .batch-foot { color:var(--mut); font-size:12px; font-weight:550 }
+    .sheet td:first-child { font-family:var(--mono); font-weight:600 }
+    .sheet td span { display:block; font:500 12px/1.7 system-ui,sans-serif; text-transform:capitalize; color:var(--mut) }
+    @media (min-width:571px) { .sheet td .board { display:none } }
+    .sheet td .positive { color:var(--teal) }
+    .sheet td i { display:block; margin:5px 0 0 auto; width:min(60px,100%); height:5px; background:linear-gradient(to right,var(--teal) var(--score),var(--line) var(--score)); border-radius:4px }
+    .batch-foot { padding:12px 20px; font-size:13px }
+    .batch-foot button { border:1px solid var(--line); font-size:17px; width:34px; height:34px; border-radius:8px }
+    .receipt { background:radial-gradient(ellipse at 105% -5%,#1d68b2,transparent 58%),#0d213e; padding:clamp(22px,2.3vw,34px); color:#fff; display:flex; flex-direction:column }
+    .receipt h3 { font-weight:550; font-size:17px; letter-spacing:-.015em }
+    .receipt strong { font-size:clamp(48px,4.4vw,64px); letter-spacing:-.065em; line-height:1.2; margin:8px 0 24px }
+    .receipt .row { font-size:14px; color:#d5e5f7; margin-bottom:9px }
+    .receipt b { font:500 14px var(--mono); color:white }
+    .receipt p { padding:19px 0; border-top:1px dashed #ffffff47; margin-top:12px; color:#cfddf0; font-size:14px }
+    .receipt a { align-self:flex-start; margin-top:auto; font-weight:650; color:#81f5df; font-size:15px }
+    .receipt a:hover { text-decoration:underline }
+    .results .fine { margin:16px 0 }
+    .results details { max-width:none }
+    .hero { border-top:1px solid var(--line) }
+    .intro h2 { font-size:clamp(36px,4.1vw,56px); letter-spacing:-.055em; margin:18px 0 }
+    .intro h2 em { color:var(--blue); font-style:normal }
+    @media (max-width:1020px) {
+      .lead-actions .btn { padding-inline:15px; gap:9px; font-size:14px }
+      .sheet tr > * { padding-inline:6px }
+      .sheet tr > :first-child { padding-left:13px; width:34% }
+      .sheet tr > :last-child { padding-right:13px }
+      .sheet tr > :nth-child(2) { width:27% }
+      .sheet td:first-child { font-size:12px }
+    }
+    @media (max-width:850px) {
+      .lead-grid { grid-template-columns:minmax(0,1fr); max-width:570px; padding-bottom:18px; gap:12px }
+      .pitch h1 { font-size:clamp(38px,9vw,66px) }
+      .machine { width:100%; margin:0 auto; max-width:485px }
+      .research { grid-template-columns:1fr; gap:16px }
+      .receipt strong { font-size:42px; margin-bottom:14px }
+      .receipt p { margin-top:5px; padding:12px 0 }
+      .batch-foot button { width:42px; height:42px }
+    }
+    @media (max-width:570px) {
+      .filters { padding:10px 6px; justify-content:space-around; gap:0 }
+      .filters button { padding:10px 6px; font-size:12px }
+      .filters b { margin-left:0; font-size:11px }
+      .sheet tr > :nth-child(3) { display:none }
+      .sheet td .board { color:var(--mut); text-transform:none }
+      .sheet tr > :first-child { width:43% }
+      .sheet tr > :nth-child(2) { width:32% }
+      .sheet tr > :last-child { width:25%; padding-right:9px }
+      .sheet tr > * { font-size:12px }
+      .sheet tr th { font-size:11px; padding-inline:4px }
+      .pitch h1 { font-size:clamp(33px,10.15vw,56px); margin-block:15px }
+      .lead-actions { gap:8px; margin:20px 0 12px }
+      .lead-actions .btn { min-height:46px; padding-inline:12px; font-size:13px }
+      .lead-grid { padding-top:32px }
+      .fine { font-size:12px }
+      .batch-foot { padding:10px 13px }
+    }
+    @media (max-width:370px) {
+      .lead-actions .btn { gap:6px; padding-inline:8px; font-size:12px }
+      .sheet tr > :first-child { padding-left:9px; width:40% }
+      .sheet tr > :last-child { padding-right:9px; width:28% }
+      .sheet td:first-child { font-size:11px }
+    }
     @media (prefers-reduced-motion: reduce) { * , *::after { animation: none !important; transition: none !important } }
-    @media (forced-colors: active) { h1 em { color: CanvasText } }
+    @media (forced-colors: active) { .pitch h1 em { color: CanvasText } }
   </style>
 </head>
 <body id="top">
@@ -312,29 +405,214 @@
     <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
     <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
   </svg>
-  <a class="skip" href="#scrollgrid">Skip to content</a>
+  <a class="skip" href="#main-title">Skip to content</a>
   <header>
     <div class="wrap row spread">
       <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#quarry"/></svg>RowQuarry</a>
       <nav class="row" aria-label="Main">
-        <a href="table-to-markdown.html">Converter</a><a href="#tools">Samples</a><a href="#access">Support</a><a href="#privacy">Privacy</a>
+        <a href="#sample-run">Enrich</a><a href="#scrollgrid">ScrollGrid</a><a href="#tools">Support</a><a href="privacy.html">Privacy</a>
       </nav>
-      <a class="btn outline" href="#setup"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Setup guide</a>
+      <a class="btn outline" href="table-to-markdown.html">Free converter →</a>
     </div>
   </header>
   <main>
+    <section class="lead" aria-labelledby="main-title">
+      <div class="wrap lead-grid">
+        <div class="pitch">
+          <div class="eyebrow"><span></span> RowQuarry Enrich</div>
+          <h1 id="main-title" tabindex="-1">Turn domains<br>into <em>company data.</em></h1>
+          <p>Find the tools companies use, where they hire and how to reach them. Start with a list of websites and get structured rows for your CRM.</p>
+          <div class="row lead-actions">
+            <a class="btn primary" href="https://apify.com/rowquarry/b2b-domain-enricher" rel="noreferrer">Open in Apify <span aria-hidden="true">↗</span></a>
+            <a class="btn outline" href="#sample-run">Explore sample <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="fine"><strong>$5 per 1,000 enriched domains</strong> · No fee for partial results</p>
+        </div>
+        <svg class="machine" viewBox="0 0 600 478" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="iso" patternUnits="userSpaceOnUse" width="72" height="40">
+              <path d="M0 0 72 40M0 40 72 0" fill="none" stroke="currentColor" stroke-opacity=".16"/>
+            </pattern>
+            <radialGradient id="fade"><stop offset=".46" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+            <mask id="halo"><ellipse cx="300" cy="239" rx="305" ry="237" fill="url(#fade)"/></mask>
+            <linearGradient id="basePlate" x2="1" y2="1"><stop stop-color="#90fff1"/><stop offset=".55" stop-color="#1acdbd"/><stop offset="1" stop-color="#00a799"/></linearGradient>
+            <linearGradient id="midPlate" x2=".95" y2=".6"><stop stop-color="#86c8ff"/><stop offset=".45" stop-color="#4f9bff"/><stop offset="1" stop-color="#1d51df"/></linearGradient>
+            <linearGradient id="glass" x2="1" y2=".9"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#effaff"/><stop offset="1" stop-color="#b5d8ff"/></linearGradient>
+            <linearGradient id="edge"><stop stop-color="#7aaaf5"/><stop offset=".47" stop-color="#d8edff"/><stop offset=".51" stop-color="#608cef"/><stop offset="1" stop-color="#88ccff"/></linearGradient>
+            <filter id="plateShadow" x="-60%" y="-70%" width="220%" height="250%"><feDropShadow dx="0" dy="15" stdDeviation="13" flood-color="#002e81" flood-opacity=".28"/></filter>
+            <filter id="tabShadow" x="-40%" y="-50%" width="180%" height="220%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#052762" flood-opacity=".12"/></filter>
+            <path id="surface" d="M-163-7 -13-90 Q0-97 13-90 L163-7 Q176 0 163 7 L13 90 Q0 97-13 90 L-163 7 Q-176 0-163-7Z"/>
+            <path id="rim" d="M-169.5 0V20Q-169.5 24-163 27L-13 110Q0 117 13 110L163 27Q169.5 24 169.5 20V0Z"/>
+            <path id="chip" d="M0 0 16-9 32 0 16 9ZM0 0V17L16 26V9M16 26 32 17V0" stroke-linejoin="round"/>
+            <g id="plus" stroke="currentColor" stroke-width="1.5"><path d="M-4 0H4M0-4V4"/></g>
+            <g id="lights" fill="#e1fff9"><circle r="2"/><circle cx="7" cy="4" r="2"/><circle cx="14" cy="8" r="2"/></g>
+          </defs>
+          <rect width="600" height="478" fill="url(#iso)" mask="url(#halo)"/>
+          <use href="#plus" x="108" y="100"/><use href="#plus" x="504" y="80"/><use href="#plus" x="108" y="360"/><use href="#plus" x="468" y="400"/>
+          <g stroke="#4193db" stroke-dasharray="4 5" stroke-width="1.4" fill="none">
+            <path d="M292 430 35 288 290 146 546 288Z"/><path d="M130 155V290M470 155V290M300 245V394"/>
+          </g>
+          <g transform="translate(300 290)" filter="url(#plateShadow)">
+            <use href="#rim" fill="#078a88"/><use href="#surface" fill="url(#basePlate)" stroke="#adfff4" stroke-width="2"/>
+            <use href="#surface" transform="scale(.87)" fill="none" stroke="#adfff4"/>
+            <use href="#lights" x="-140" y="31"/>
+          </g>
+          <g transform="translate(300 222)" filter="url(#plateShadow)">
+            <use href="#rim" fill="#164bd6"/><use href="#surface" fill="url(#midPlate)" stroke="#c7edff" stroke-width="2"/>
+            <use href="#surface" transform="scale(.875)" fill="url(#iso)" stroke="#bce2ff"/>
+            <use href="#lights" x="-140" y="31"/>
+          </g>
+          <g transform="translate(300 154)" filter="url(#plateShadow)">
+            <use href="#rim" fill="url(#edge)" stroke="#629eec"/><use href="#surface" fill="url(#glass)" stroke="white" stroke-width="2"/>
+            <use href="#surface" transform="scale(.92)" fill="none" stroke="#9fcaff"/>
+            <path fill="#1856dc" fill-rule="evenodd" d="M0-50 90 0 0 50-90 0ZM0-23-42 0 0 23 42 0Z"/>
+            <path fill="#102840" d="M6 4 25-7 78 22 58 33Z"/>
+            <use href="#lights" x="-140" y="31"/>
+          </g>
+          <g stroke-width="1.4" fill="none" stroke="currentColor">
+            <path d="M210 155 124 107V74"/><path d="M435 226 510 185V152"/><path d="M232 330 138 382V401"/>
+            <g fill="#c6fffa" stroke="#0a8785" stroke-width="2"><circle cx="210" cy="155" r="5"/><circle cx="435" cy="226" r="5"/><circle cx="232" cy="330" r="5"/></g>
+          </g>
+          <g fill="#a5d9ff" stroke="#387dea"><use href="#chip" x="51" y="215"/><use href="#chip" transform="translate(388 51) scale(.65)"/></g>
+          <use href="#chip" x="515" y="320" fill="#60ecda" stroke="#13908e"/>
+          <g class="tags" filter="url(#tabShadow)">
+            <g transform="translate(25 26)">
+              <rect width="216" height="50" rx="12"/><g transform="translate(25 25)"><circle r="11"/><ellipse rx="5" ry="11"/><path d="M-11 0H11"/></g>
+              <text x="46" y="31" font-family="monospace" font-size="15" textLength="154" lengthAdjust="spacingAndGlyphs">sample-04.example</text>
+            </g>
+            <g transform="translate(437 101)">
+              <rect width="147" height="52" rx="12"/><g transform="translate(27 26)"><path d="m-11-5 11-6 11 6-11 6ZM-11 1 0 7 11 1M-11 6 0 12 11 6"/></g>
+              <text x="49" y="33">Shopify</text>
+            </g>
+            <g transform="translate(65 400)">
+              <rect width="134" height="50" rx="12"/><g transform="translate(27 26)"><path d="M-10-6H10V9H-10ZM-4-6V-10H4V-6M-10 0H10M0-2V2"/></g>
+              <text x="49" y="32">Lever</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="wrap results" id="sample-run" aria-labelledby="sample-title">
+      <div class="row spread sample-title">
+        <div>
+          <div class="eyebrow"><span></span> Interactive sample</div>
+          <h2 id="sample-title">What a batch looks like</h2>
+        </div>
+        <a class="btn outline" href="enrich-example.csv" download><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>Sample CSV</a>
+      </div>
+      <div class="research">
+        <div class="sheet">
+          <div class="filters row" role="group" aria-label="Filter fictional results">
+            <button type="button" aria-pressed="true" data-group="all">All <b>12</b></button>
+            <button type="button" aria-pressed="false" data-group="enriched">Enriched <b>8</b></button>
+            <button type="button" aria-pressed="false" data-group="free">No charge <b>4</b></button>
+          </div>
+          <table aria-label="Fictional domain results">
+            <thead><tr><th>Domain</th><th>Technology</th><th>Job board</th><th>Categories</th></tr></thead>
+            <tbody id="companies"></tbody>
+          </table>
+          <div class="row spread batch-foot">
+            <span id="batch-range" role="status"></span>
+            <div class="row">
+              <button type="button" aria-label="Previous domains" id="earlier">←</button>
+              <button type="button" aria-label="Next domains" id="later">→</button>
+            </div>
+          </div>
+        </div>
+        <aside class="receipt" aria-label="Sample pricing">
+          <h3>Full batch cost · 12 domains</h3>
+          <strong>$0.04</strong>
+          <div class="row spread"><span>8 enriched × $0.005</span><b>$0.04</b></div>
+          <div class="row spread"><span>4 other results</span><b>$0.00</b></div>
+          <p>Each unique hostname counts once per run if it returns at least two categories of data. Platform usage is included.</p>
+          <a href="https://apify.com/rowquarry/b2b-domain-enricher" rel="noreferrer">View pricing on Apify ↗</a>
+        </aside>
+      </div>
+      <p class="fine">Fictional data. Each row shows up to two technologies. Download the CSV for the full list. Filtering here is free.</p>
+      <details>
+        <summary>What counts as an enriched domain?</summary>
+        <p>Enrich checks up to five pages per domain. It looks for a company profile, email addresses, social profiles, technology, recruiting signals and key links such as pricing or documentation. Two technologies count as one category. A recruiting platform can count even without a current vacancy.</p>
+        <p>Use websites you have permission to access. Personal email collection is off by default. Review results before sharing them. <a class="notice-link" href="privacy.html#enrich">How Enrich handles data →</a></p>
+      </details>
+    </section>
+    <script>
+      (() => {
+        // Selected fields from enrich-example.csv. Keep the demo offline.
+        const rows = [
+          ["sample-01.example", "enriched", "Express", "", 2],
+          ["sample-02.example", "blocked", "", "", 0],
+          ["sample-03.example", "enriched", "Cloudflare, OneTrust", "Greenhouse", 6],
+          ["sample-04.example", "enriched", "Klaviyo, Shopify", "Lever", 6],
+          ["sample-05.example", "enriched", "Apache HTTP Server, Cookiebot", "Personio", 6],
+          ["sample-06.example", "enriched", "HubSpot, Intercom", "Ashby", 6],
+          ["sample-07.example", "enriched", "Mollie, Netlify", "Recruitee", 5],
+          ["sample-08.example", "partial", "", "", 0],
+          ["sample-09.example", "enriched", "React, Sentry", "", 2],
+          ["sample-10.example", "unreachable", "", "", 0],
+          ["sample-11.example", "enriched", "Crisp, Nginx", "Workable", 6],
+          ["sample-12.example", "blocked", "", "", 0]
+        ];
+        const buttons = document.querySelectorAll('[data-group]');
+        const back = document.getElementById('earlier');
+        const next = document.getElementById('later');
+        const pageSize = 4;
+        let filtered = rows;
+        let offset = 0;
+        function render() {
+          const body = document.getElementById('companies');
+          body.replaceChildren();
+          for (const [domain, status, tech, board, count] of filtered.slice(offset, offset + pageSize)) {
+            const row = body.insertRow();
+            const name = row.insertCell();
+            name.textContent = domain;
+            const label = document.createElement('span');
+            label.textContent = status.replace('_', ' ');
+            label.className = status === 'enriched' ? 'positive' : '';
+            name.append(label);
+            const tools = row.insertCell();
+            tools.textContent = tech || '—';
+            if (board) {
+              const recruiting = document.createElement('span');
+              recruiting.className = 'board';
+              recruiting.textContent = 'Jobs · ' + board;
+              tools.append(recruiting);
+            }
+            row.insertCell().textContent = board || '—';
+            const meter = row.insertCell();
+            meter.textContent = count + ' / 6';
+            const bar = document.createElement('i');
+            bar.style.setProperty('--score', count / 6 * 100 + '%');
+            meter.append(bar);
+          }
+          document.getElementById('batch-range').textContent =
+            (offset + 1) + '–' + (offset + body.rows.length) + ' of ' + filtered.length + ' domains';
+          back.disabled = offset === 0;
+          next.disabled = offset + pageSize >= filtered.length;
+        }
+        buttons.forEach(button => button.addEventListener('click', () => {
+          buttons.forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+          const group = button.dataset.group;
+          filtered = rows.filter(([,status]) => group === 'all' || (group === 'enriched') === (status === 'enriched'));
+          offset = 0;
+          render();
+        }));
+        back.onclick = () => { offset -= pageSize; render(); };
+        next.onclick = () => { offset += pageSize; render(); };
+        render();
+      })();
+    </script>
     <section class="hero" id="scrollgrid" aria-labelledby="headline">
       <div class="wrap">
         <div class="intro">
           <div class="eye">Free table tools <span>/ No upload</span></div>
-          <h1 id="headline">Choose what<br><em>you share.</em></h1>
+          <h2 id="headline">Choose what<br><em>you share.</em></h2>
           <p>Paste spreadsheet cells or CSV, select the columns you need and save a CSV or Markdown table. No signup or extension required.</p>
           <div class="actions row">
             <a class="btn primary" href="table-to-markdown.html">Convert a table free<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             <button type="button" class="btn outline" id="run" aria-controls="demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Try auto-scroll</span></button>
           </div>
           <div class="row local"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Table data stays in your browser.</div>
-          <a class="notice-link" href="#tools">Explore company research and Jira export samples →</a><br>
+          <a class="notice-link" href="#tools">View Enrich and Jira samples →</a><br>
           <a class="notice-link" href="#version">ScrollGrid 1.1.2 is available. See the privacy update →</a>
         </div>
         <div class="stage">
@@ -449,8 +727,8 @@
     <section class="section wrap" id="privacy" aria-labelledby="local-data">
       <div>
         <div class="eye">Privacy</div>
-        <h2 id="local-data">Your rows stay local.</h2>
-        <p>This demo uses only sample data. It makes no network requests and uses no analytics or tracking cookies.</p>
+        <h2 id="local-data">ScrollGrid runs locally.</h2>
+        <p>The ScrollGrid demo and converter work in your browser. Enrich runs separately on Apify.</p>
       </div>
       <div>
         <details open><summary>What can the extension read?</summary><p>When you click the extension, Chrome grants access to the active tab. ScrollGrid runs its capture script there and builds files in your browser. It doesn’t upload your table or scan tabs in the background.</p></details>
@@ -461,17 +739,19 @@
     </section>
     <section class="section wrap" id="tools" aria-labelledby="more">
       <div class="eye">More from RowQuarry</div>
-      <h2 id="more">Explore two sample exports</h2>
+      <h2 id="more">Product samples &amp; support</h2>
       <div class="cards">
         <article class="card" id="enrich">
-          <div class="row spread"><span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M3 11h16m-8-8q-7 8 0 16 7-8 0-16Zm6 14 5 5"/></svg></span><span class="tag">Apify · Preview</span></div>
-          <h3>RowQuarry Enrich</h3><p>Which companies use Shopify? Which link to a recruiting platform? Filter a CSV by website technology, recruiting tools and hiring clues before updating your CRM.</p>
+          <div class="row spread"><span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M3 11h16m-8-8q-7 8 0 16 7-8 0-16Zm6 14 5 5"/></svg></span><span class="tag">Apify · Paid</span></div>
+          <h3>RowQuarry Enrich</h3><p>Which companies use Shopify and recruit through Lever? Check public websites for technology, hiring clues and contact details before importing results into your CRM.</p>
           <div class="sample">
             <strong>12 fictional domains · CSV</strong>
-            <p>Try filtering for Lever. The recruiting platform appears even without a job count. This sample includes partial and blocked results from a local test.</p>
+            <p>Look for Shopify and Lever in sample-04. Eight of the twelve domains had at least two categories of information. At $0.005 per qualifying domain, a batch like this would cost $0.04.</p>
           </div>
+          <p>Run on Apify with domains you have permission to check. Platform usage is included. Partial and failed results cost $0. Personal email collection is off by default.</p>
           <div class="sample-actions">
-            <a class="btn primary" href="enrich-example.csv" download>Download sample CSV</a>
+            <a class="btn primary" href="https://apify.com/rowquarry/b2b-domain-enricher" rel="noreferrer">View on Apify →</a>
+            <a class="notice-link" href="enrich-example.csv" download>Free sample CSV</a>
             <a class="notice-link" href="mailto:manuelmostert@outlook.com?subject=RowQuarry%20Enrich%20inquiry&amp;body=I%20would%20like%20to%20discuss%20domain%20enrichment.%0D%0AApproximate%20number%20of%20domains%3A%20%0D%0AFields%20needed%3A%20">Discuss a batch →</a>
           </div>
         </article>
@@ -488,7 +768,7 @@
           </div>
         </article>
       </div>
-      <p class="note">Both tools are in preview. Inquiries open an email draft. Please describe your requirements without sending domain lists, customer data, Jira links or credentials. No orders or payments are taken here.</p>
+      <p class="note">Jira is in preview. Inquiries open an email draft. Please describe your requirements without sending domain lists, customer data, Jira links or credentials. No orders or payments are taken here.</p>
     </section>
   </main>
   <footer>
