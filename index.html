@@ -322,7 +322,8 @@
     .batch-foot button { border:1px solid var(--line); font-size:17px; width:34px; height:34px; border-radius:8px }
     .receipt { background:radial-gradient(ellipse at 105% -5%,#1d68b2,transparent 58%),#0d213e; padding:clamp(22px,2.3vw,34px); color:#fff; display:flex; flex-direction:column }
     .receipt h3 { font-weight:550; font-size:17px; letter-spacing:-.015em }
-    .receipt strong { font-size:clamp(48px,4.4vw,64px); letter-spacing:-.065em; line-height:1.2; margin:8px 0 24px }
+    .receipt strong { font-size:clamp(48px,4.4vw,64px); letter-spacing:-.065em; line-height:1.1; margin:8px 0 4px }
+    .receipt .unit { font-size:15px; font-weight:550; color:#a9c7ea; margin-bottom:20px }
     .receipt .row { font-size:14px; color:#d5e5f7; margin-bottom:9px }
     .receipt b { font:500 14px var(--mono); color:white }
     .receipt p { padding:19px 0; border-top:1px dashed #ffffff47; margin-top:12px; color:#cfddf0; font-size:14px }
@@ -420,13 +421,13 @@
       <div class="wrap lead-grid">
         <div class="pitch">
           <div class="eyebrow"><span></span> RowQuarry Enrich</div>
-          <h1 id="main-title" tabindex="-1">Turn domains<br>into <em>company data.</em></h1>
-          <p>Find the tools companies use, where they hire and how to reach them. Start with a list of websites and get structured rows for your CRM.</p>
+          <h1 id="main-title" tabindex="-1">Paste websites.<br>Get <em>company data.</em></h1>
+          <p>Give RowQuarry a list of company websites. In seconds, get a clean spreadsheet with the software they use, whether they are hiring, contact emails, and pricing links.</p>
           <div class="row lead-actions">
             <a class="btn primary" href="https://apify.com/rowquarry/b2b-domain-enricher" rel="noreferrer">Open in Apify <span aria-hidden="true">↗</span></a>
-            <a class="btn outline" href="#sample-run">Explore sample <span aria-hidden="true">↓</span></a>
+            <a class="btn outline" href="#sample-run">See live example <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="fine"><strong>$5 per 1,000 enriched domains</strong> · No fee for partial results</p>
+          <p class="fine"><strong>$5 per 1,000 working websites</strong> · No subscription · $0 for dead or empty sites</p>
         </div>
         <svg class="machine" viewBox="0 0 600 478" aria-hidden="true" focusable="false">
           <defs>
@@ -520,12 +521,15 @@
           </div>
         </div>
         <aside class="receipt" aria-label="Sample pricing">
-          <h3>Full batch cost · 12 domains</h3>
-          <strong>$0.04</strong>
-          <div class="row spread"><span>8 enriched × $0.005</span><b>$0.04</b></div>
-          <div class="row spread"><span>4 other results</span><b>$0.00</b></div>
-          <p>Each unique hostname counts once per run if it returns at least two categories of data. Platform usage is included.</p>
-          <a href="https://apify.com/rowquarry/b2b-domain-enricher" rel="noreferrer">View pricing on Apify ↗</a>
+          <h3>Pay-as-you-go pricing</h3>
+          <strong>$5</strong>
+          <div class="unit">per 1,000 working companies</div>
+          <div class="row spread"><span>100 working companies</span><b>$0.50</b></div>
+          <div class="row spread"><span>1,000 working companies</span><b>$5.00</b></div>
+          <div class="row spread"><span>Dead, blocked or empty sites</span><b>$0.00</b></div>
+          <div class="row spread"><span>This 12-site sample (8 enriched)</span><b>$0.04</b></div>
+          <p>No monthly plan required. You only pay when a website returns at least two useful data categories (for example tech stack + hiring or contact info). Platform compute is included.</p>
+          <a href="https://apify.com/rowquarry/b2b-domain-enricher" rel="noreferrer">Run on Apify ↗</a>
         </aside>
       </div>
       <p class="fine">Fictional data. Each row shows up to two technologies. Download the CSV for the full list. Filtering here is free.</p>
