@@ -86,6 +86,13 @@
     .intro .notice-link, .card .notice-link { display: inline-block; overflow-wrap: anywhere }
     #access { scroll-margin-top: 20px; margin-top: 24px }
     #access .btn { display: inline-flex; margin-top: 16px }
+    #interest { margin-top: 24px; scroll-margin-top: 20px }
+    #interest h3 { margin: 12px 0 }
+    #interest .row { margin: 20px 0 14px; flex-wrap: wrap }
+    #interest .btn { padding: 10px 16px; white-space: normal }
+    #interest .note { margin-top: 12px; font-size: 14px; overflow-wrap: anywhere }
+    #interest .note a { text-decoration: underline }
+    .demo-feedback { display: block; margin: 0 20px 15px; font-size: 14px; font-weight: 650; color: var(--teal); text-decoration: underline }
     .outline, select { background: var(--card); border: 1px solid var(--line); box-shadow: 0 2px 3px #10203306 }
     .outline:hover, select:hover { border-color: var(--blue) }
     .eye { color: var(--blue); font: 700 12px/1.4 var(--mono); letter-spacing: .095em; text-transform: uppercase }
@@ -348,6 +355,7 @@
               <button type="button" class="btn" id="download"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export 4 rows</span></button>
             </div>
             <p id="message" role="status"></p>
+            <a class="demo-feedback" href="#interest" hidden>Would you pay for auto-scroll? Share feedback →</a>
           </section>
         </div>
       </div>
@@ -410,6 +418,18 @@
             <ul><li>Auto-scroll grids and join multiple pages</li><li>Reorder columns, trim text and remove duplicates</li><li>Export JSON and SQL</li></ul>
           </article>
         </div>
+        <section id="interest" class="card" aria-labelledby="interest-title">
+          <div class="eye">ScrollGrid Pro · Pricing research</div>
+          <h3 id="interest-title">Would you pay to export a scrolling table in one go?</h3>
+          <p>Imagine a weekly report split across pages. ScrollGrid Pro can scroll supported grids, combine pages and flag possible gaps. Which option would you consider for your own work?</p>
+          <p class="note"><strong>Feedback only.</strong> These are proposed prices. Sales are paused. Each choice opens an email draft you can edit or discard. No order, subscription or payment.</p>
+          <div class="row">
+            <a class="btn outline" href="mailto:manuelmostert@outlook.com?subject=ScrollGrid%20feedback%20-%20monthly&amp;body=I%20would%20consider%20EUR%204%20per%20month%20for%20ScrollGrid%20Pro.%0D%0A%0D%0AMy%20export%20task%20%28optional%29%3A%20">€4 per month</a>
+            <a class="btn outline" href="mailto:manuelmostert@outlook.com?subject=ScrollGrid%20feedback%20-%20one-time&amp;body=I%20would%20consider%20a%20one-time%20price%20of%20EUR%2029%20for%20ScrollGrid%20Pro.%0D%0A%0D%0AMy%20export%20task%20%28optional%29%3A%20">€29 once</a>
+            <a class="btn outline" href="mailto:manuelmostert@outlook.com?subject=ScrollGrid%20feedback%20-%20free&amp;body=I%20would%20stay%20with%20the%20free%20tools.%0D%0A%0D%0AReason%20%28optional%29%3A%20">I’d stay with Free</a>
+          </div>
+          <p class="note">No mail app? Email your preference to manuelmostert@outlook.com. Please leave out private links, actual rows and files. We only receive feedback you send. <a href="privacy.html">Privacy notice</a></p>
+        </section>
         <div id="access" class="card">
           <h3>Which table is giving you trouble?</h3>
           <p>Tell us the type of dashboard, what went wrong and which format you need. Please leave out private links, files, customer data and license keys.</p>
@@ -488,6 +508,7 @@
     function render() {
       const scanning = mode === 'scanning';
       const complete = mode === 'complete';
+      document.querySelector('.demo-feedback').hidden = !complete;
       const body = byId('stones');
       body.classList.toggle('scanning', scanning);
       body.replaceChildren();

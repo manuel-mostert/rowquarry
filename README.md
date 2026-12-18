@@ -43,6 +43,8 @@ Some dashboards reuse the same few rows as you scroll. A clipboard converter can
 
 Check the [Chrome Web Store listing](https://chromewebstore.google.com/detail/scrollgrid-exporter/fkahnmmcpfobmdkemcijnpmlfggbofek) for version availability. Auto-scroll and multi-page capture require an existing Pro key. New sales are paused.
 
+Would you consider €4 per month, €29 once or stick with the free tools? [Share pricing feedback](https://manuel-mostert.github.io/rowquarry/#interest) by email. This is a research question. No orders or payments are taken.
+
 [Request a format or get export help](https://manuel-mostert.github.io/rowquarry/#access). Describe the table type without sharing actual data, links or keys.
 
 The converter is separate from ScrollGrid. This repository contains the static site, not the Chrome extension.
