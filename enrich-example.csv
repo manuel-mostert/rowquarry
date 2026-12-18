@@ -1,0 +1,13 @@
+fictional_domain,status,technologies,recruiting_platform,job_postings_observed,role_email_count,signal_categories,pages_read
+sample-01.example,enriched,Express,,,0,2,1
+sample-02.example,blocked,,,,0,0,1
+sample-03.example,enriched,Cloudflare | OneTrust | Paddle | Segment | Webflow | Zendesk,Greenhouse,,2,6,5
+sample-04.example,enriched,Auth0 | Klaviyo | Shopify,Lever,,1,6,4
+sample-05.example,enriched,Apache HTTP Server | Cookiebot,Personio,,2,6,5
+sample-06.example,enriched,HubSpot | Intercom | Next.js | PostHog | Stripe | Vercel,Ashby,2,2,6,5
+sample-07.example,enriched,Mollie | Netlify,Recruitee,,1,5,4
+sample-08.example,partial,,,,0,0,1
+sample-09.example,enriched,React | Sentry | Vercel,,,0,2,1
+sample-10.example,unreachable,,,,0,0,0
+sample-11.example,enriched,Crisp | Nginx | Plausible | WordPress,Workable,,1,6,4
+sample-12.example,blocked,,,,0,0,1

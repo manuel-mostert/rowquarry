@@ -6,6 +6,13 @@ Turn copied spreadsheet cells into a GitHub table without uploading a workbook. 
 
 ![Example spreadsheet range and Markdown result in the RowQuarry converter](converter.png)
 
+## Explore two sample exports
+
+Both use fictional data. [View the previews and ask about your use case](https://manuel-mostert.github.io/rowquarry/#tools) without sharing real data. The previews do not accept orders.
+
+- [Domain enrichment CSV](https://manuel-mostert.github.io/rowquarry/enrich-example.csv) shows selected fields from 12 local test sites with anonymized domains. Eight results contained at least two signal categories. A blank job count means no count was observed. It does not establish that the company has no openings.
+- [Jira issue history report](https://manuel-mostert.github.io/rowquarry/audit-example.html) shows three changes to DEMO-42. The evidence check ran against temporary local storage. This file cannot be verified against a separate Jira installation.
+
 ## Paste a spreadsheet into a GitHub issue
 
 1. Copy a rectangular range from Excel or Google Sheets, including a header and at least two columns.
