@@ -1,3 +1,5 @@
 https://manuel-mostert.github.io/rowquarry/
+https://manuel-mostert.github.io/rowquarry/b2b-domain-enrichment-n8n-apify.html
+https://manuel-mostert.github.io/rowquarry/ag-grid-export-excel.html
 https://manuel-mostert.github.io/rowquarry/table-to-markdown.html
 https://manuel-mostert.github.io/rowquarry/privacy.html

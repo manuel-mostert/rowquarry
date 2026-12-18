@@ -4,7 +4,7 @@
 
 ![Enrich turns website domains into company data, including technology and recruiting platforms](enrich.png)
 
-[**Convert a table →**](https://manuel-mostert.github.io/rowquarry/table-to-markdown.html) · [ScrollGrid demo](https://manuel-mostert.github.io/rowquarry/) · [Privacy](https://manuel-mostert.github.io/rowquarry/privacy.html)
+[**Convert a table →**](https://manuel-mostert.github.io/rowquarry/table-to-markdown.html) · [B2B enrichment guide (n8n / Clay / Apify)](https://manuel-mostert.github.io/rowquarry/b2b-domain-enrichment-n8n-apify.html) · [AG Grid / MUI DataGrid export guide](https://manuel-mostert.github.io/rowquarry/ag-grid-export-excel.html) · [Privacy](https://manuel-mostert.github.io/rowquarry/privacy.html)
 
 Turn copied spreadsheet cells into a GitHub table without uploading a workbook. The converter is free, runs in the browser, and needs no account or extension.
 
