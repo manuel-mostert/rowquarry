@@ -1,41 +1,56 @@
 {
-  "name": "RowQuarry B2B Domain Enrichment (Skip 404 & Parked Domains)",
+  "name": "B2B Domain Enrichment (Tech Stack, 18 ATS & Role Emails) — Skip 404/Parked Sites",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## B2B Domain Enrichment with RowQuarry Enrich (Apify)\n\nEnrich a list of company websites with **208 tech stack fingerprints**, **18 ATS platforms**, **role emails** (`info@`, `sales@` — GDPR-aware), and **pricing/docs/security URLs** without paying for 404, parked, or blocked domains.\n\n### Setup (2 minutes)\n1. Create a free [Apify](https://apify.com) account ($5/mo free credit ≈ 1,000 domains) and copy your API token.\n2. In the **RowQuarry Enrich (Apify)** node, create a **Header Auth** credential:\n   - **Name:** `Authorization`\n   - **Value:** `Bearer YOUR_APIFY_TOKEN`\n3. Replace **Domains to Enrich** with Google Sheets, Airtable, or HubSpot, then click **Test workflow**.",
+        "height": 340,
+        "width": 420,
+        "color": 4
+      },
+      "id": "rq-note-setup",
+      "name": "Sticky Note — Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, -100]
+    },
+    {
+      "parameters": {
+        "content": "## Cost-Saver Branch\nRowQuarry Enrich only bills (`charged: true`, $0.005/domain) when **2+ signal categories** are found. Dead (404/timeout), blocked, or parked domains come back with `charged: false` ($0.00) and are routed to the bottom branch so your CRM stays clean.",
+        "height": 180,
+        "width": 360,
+        "color": 6
+      },
+      "id": "rq-note-filter",
+      "name": "Sticky Note — Filter",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [880, 60]
+    },
     {
       "parameters": {},
       "id": "rq-trigger-1",
       "name": "When clicking 'Test workflow'",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [220, 300]
+      "position": [220, 320]
     },
     {
       "parameters": {
-        "jsCode": "// Replace this node with Google Sheets, Airtable, or HubSpot\nreturn [\n  {\n    json: {\n      domains: [\n        'stripe.com',\n        'linear.app',\n        'posthog.com',\n        'cal.com',\n        'supabase.com'\n      ]\n    }\n  }\n];"
+        "jsCode": "// Swap this node for Google Sheets, Airtable, or HubSpot\nreturn [\n  {\n    json: {\n      domains: [\n        'stripe.com',\n        'linear.app',\n        'posthog.com',\n        'cal.com',\n        'supabase.com'\n      ]\n    }\n  }\n];"
       },
       "id": "rq-domains-2",
       "name": "Domains to Enrich",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [440, 300]
+      "position": [440, 320]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/rowquarry~b2b-domain-enricher/run-sync-get-dataset-items",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "=Bearer {{ $env.APIFY_TOKEN || 'YOUR_APIFY_API_TOKEN' }}"
-            },
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ domains: $json.domains, maxPagesPerDomain: 5, includePersonalEmails: false, concurrency: 10 }) }}",
@@ -47,7 +62,7 @@
       "name": "RowQuarry Enrich (Apify)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [680, 300]
+      "position": [680, 320]
     },
     {
       "parameters": {
@@ -76,7 +91,7 @@
       "name": "Keep Qualified Domains Only",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [920, 300]
+      "position": [920, 320]
     },
     {
       "parameters": {
@@ -86,7 +101,15 @@
       "name": "Flatten for Sheets / CRM",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1160, 240]
+      "position": [1180, 260]
+    },
+    {
+      "parameters": {},
+      "id": "rq-skipped-6",
+      "name": "Skipped ($0 — 404 / Parked / Blocked)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1180, 440]
     }
   ],
   "connections": {
@@ -132,7 +155,13 @@
             "index": 0
           }
         ],
-        []
+        [
+          {
+            "node": "Skipped ($0 — 404 / Parked / Blocked)",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
