@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>B2B Domain Enrichment for n8n, Clay &amp; Apify ($5 / 1,000 domains) — RowQuarry Enrich</title>
-  <meta name="description" content="Enrich company websites in n8n, Clay, Make, or AI agents for $5 per 1,000 working companies ($0.50 per 100). Detects 208 technologies, 18 ATS providers, role emails, socials, and pricing/security URLs. Pay $0 on 404 or blocked sites.">
+  <meta name="description" content="Enrich company websites in n8n, Clay, Make, or AI agents for $5 per 1,000 working companies ($0.50 per 100). Detects 214 technologies, 9 ad pixels, DNS email provider (Google Workspace / Microsoft 365, SPF/DMARC), 18 ATS providers, role emails, socials, and pricing/security URLs. Pay $0 on 404 or blocked sites.">
   <link rel="canonical" href="https://manuel-mostert.github.io/rowquarry/b2b-domain-enrichment-n8n-apify.html">
   <meta property="og:title" content="B2B Domain Enrichment for n8n, Clay &amp; Apify — RowQuarry Enrich">
   <meta property="og:description" content="Turn company domains into tech stack, ATS hiring signals, role emails, and key URLs for $0.005 per qualified domain on Apify.">
@@ -50,7 +50,7 @@
     </header>
 
     <h1>B2B Domain Enrichment for n8n, Clay, Make &amp; AI Agents</h1>
-    <p>Turn a raw list of company domains into structured CRM rows — <strong>208 technology fingerprints</strong>, <strong>18 applicant tracking systems (ATS)</strong>, <strong>role emails</strong>, <strong>social profiles</strong>, and <strong>key URLs</strong> (pricing, docs, status, changelog, security) — without paying for dead, parked, or blocked domains.</p>
+    <p>Turn a raw list of company domains into structured CRM rows — <strong>214 technology fingerprints</strong>, <strong>9 paid ad pixels</strong>, <strong>DNS email infrastructure (Google Workspace / Microsoft 365, SPF &amp; DMARC)</strong>, <strong>18 applicant tracking systems (ATS)</strong>, <strong>role emails</strong>, <strong>social profiles</strong>, and <strong>key URLs</strong> (pricing, docs, status, changelog, security) — without paying for dead, parked, or blocked domains.</p>
 
     <div class="cta-row">
       <a class="btn primary" href="https://apify.com/rowquarry/b2b-domain-enricher" rel="noopener">Run on Apify ($5 / 1,000 companies)</a>
@@ -64,7 +64,9 @@
           <tr><th>Signal category</th><th>What RowQuarry Enrich extracts</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Technology stack</strong></td><td>208 technologies across hosting, CDN, analytics, CRM, payments, and frameworks, with exact detection evidence (script URL, header, meta tag).</td></tr>
+          <tr><td><strong>Technology stack</strong></td><td>214 technologies across hosting, CDN, analytics, CRM, payments, and frameworks, with exact detection evidence (script URL, header, meta tag).</td></tr>
+          <tr><td><strong>Paid ad pixels</strong></td><td>Top-level <code>adPixels</code> list covering Meta Pixel, Google Ads, LinkedIn Insight Tag, TikTok Pixel, X Pixel, Pinterest Tag, Reddit Pixel, Snapchat Pixel, and Microsoft Advertising (UET).</td></tr>
+          <tr><td><strong>Email infrastructure (DNS)</strong></td><td>Detects email provider via MX records (Google Workspace, Microsoft 365, Proton Mail, Zoho, Mimecast, Proofpoint, etc.) plus <code>hasSpf</code> and <code>hasDmarc</code> flags.</td></tr>
           <tr><td><strong>Hiring &amp; ATS</strong></td><td>18 ATS platforms (Greenhouse, Lever, Ashby, Workable, BambooHR, Recruitee, and more) plus careers URLs and JobPosting structured data.</td></tr>
           <tr><td><strong>Organization profile</strong></td><td>Company name, legal name, description, industry, country, and JSON-LD / OpenGraph metadata.</td></tr>
           <tr><td><strong>Role emails (GDPR-aware)</strong></td><td>Role mailboxes (<code>info@</code>, <code>sales@</code>, <code>security@</code>) by default, with source page and domain-match flag. Personal emails are omitted unless explicitly enabled.</td></tr>
@@ -99,8 +101,13 @@
       </ol>
       <div class="cta-row">
         <a class="btn primary" href="n8n-domain-enrichment-workflow.json" download>Download n8n Workflow JSON</a>
-        <a class="btn outline" href="https://apify.com/rowquarry/b2b-domain-enricher/examples/b2b-saas-company-enrichment-contacts-tech-stack-pricing" rel="noopener">Try live 5-domain example on Apify</a>
+        <a class="btn outline" href="https://github.com/manuel-mostert/n8n-b2b-domain-enrichment" rel="noopener">View on GitHub</a>
       </div>
+      <p style="margin-top:12px">Or run a ready-made public example directly on Apify Store:
+        <a href="https://apify.com/rowquarry/b2b-domain-enricher/examples/b2b-saas-company-enrichment-contacts-tech-stack-pricing" rel="noopener">B2B SaaS</a> ·
+        <a href="https://apify.com/rowquarry/b2b-domain-enricher/examples/shopify-e-commerce-tech-stack-ad-pixels-contacts" rel="noopener">Shopify &amp; Ad Pixels</a> ·
+        <a href="https://apify.com/rowquarry/b2b-domain-enricher/examples/b2b-hiring-signals-ats-detector-greenhouse-lever-ashby" rel="noopener">Hiring &amp; ATS</a>
+      </p>
     </div>
 
     <div class="cta-row">
